@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Factura</title>
+</head>
+<body>
+
+<div id="factura"></div>
+
+<script>
+    const cliente = "María";
+
+    const productos = [
+        { nombre: "Laptop", precio: 1200 },
+        { nombre: "Mouse", precio: 20 }
+    ];
+
+    const factura = `
+        <h3>Factura</h3>
+        <p>Cliente: ${cliente}</p>
+        <ul>
+            ${productos.map(producto => `<li>${producto.nombre}: $${producto.precio}</li>`).join("")}
+        </ul>
+    `;
+
+    document.getElementById("factura").innerHTML = factura;
+
+    console.log(`Cliente: ${cliente}`);
+    productos.map(producto => console.log(`${producto.nombre}: $${producto.precio}`));
+</script>
+
+</body>
+</html>
